@@ -52,6 +52,20 @@ python3 -m http.server 8000
 
 Open http://localhost:8000. Serving the modular version over HTTP avoids browser restrictions on fetching local samples.
 
+## Tests
+
+The tests use Python Playwright and headless Chromium (development only):
+
+```bash
+python3 -m pip install -r tests/requirements.txt
+python3 -m playwright install chromium
+python3 build.py
+python3 tests/browser_test.py
+python3 tests/functional_test.py
+```
+
+Set `CHROMIUM_PATH` to use an installed Chromium executable. Tests cover factory samples, score syntax, agents, transformations, FFT modes, recording, project export/import, replay and offline operation.
+
 ## Code structure
 
 | File | Contents |
@@ -66,6 +80,7 @@ Open http://localhost:8000. Serving the modular version over HTTP avoids browser
 | `samples/` | 13 original factory recordings converted to PCM WAV |
 | `images/` | Original ixi logo |
 | `reference/` | Original demonstration score |
+| `tests/` | Chromium smoke and functional tests |
 | `build.py` | Dependency-free standalone HTML build |
 
 ## Differences from the original
