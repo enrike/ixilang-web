@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- ixi lang v3 (c) Thor Magnusson / ixi audio, 2009–2011. Web adaptation, GPL-3.0; complete editable source and license supplied alongside. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ixi lang — web</title><link rel="stylesheet" href="css/main.css"></head><body>
+<header><div class="brand">ixi lang <img class="ixi-logo" src="images/ixi_logo.gif" width="31" height="20" alt="ixi audio"> <span>web 0.1</span></div><div class="tools"><button id="start">start audio</button><button id="run">run line</button><button id="runAll" title="Evaluate selected text or all lines">run selection</button><button id="stop">kill</button><button id="demo">demo</button><button id="project">project</button><button id="record">rec</button><button id="help">help</button></div><div class="level"><label>vol <input id="volume" type="range" min="0" max="100" value="70"></label><meter id="meter" min="0" max="1" value="0"></meter></div></header>
+<main><div class="editor-wrap"><pre id="marks" aria-hidden="true"></pre><textarea id="editor" aria-label="ixi lang live coding editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">// ixi lang v3 — web port
+// Alt + Right or Ctrl + Enter evaluates a line.
+// spaces are time. start with these lines, one by one.
+
+dr1 -> |o   x   o   x   |
+dr2 -> |  b   b   d   b |
+mel -> wood[1   5   3   2   ]
+
+shake dr2
+mel >> reverbS
+
+doze dr1
+perk dr1
+
+// type help, remind, instruments or tonality
+// kill stops all agents.
+</textarea></div><aside id="side"><div class="aside-head"><span>agents</span><button id="toggleLog">log</button></div><div id="agents"></div><div id="log" aria-live="polite"></div></aside></main>
+<footer><span id="status">audio not started</span><span id="clock">120 BPM · C · major</span><span>Alt → / Ctrl Enter · Esc: kill</span><button id="hideSide">agents</button></footer>
+<dialog id="modal"><div class="dialog-head"><strong id="modalTitle"></strong><button id="closeModal">×</button></div><div id="modalBody"></div></dialog>
+<input id="samplesInput" type="file" accept="audio/*,.aif,.aiff,.wav,.flac,.ogg,.mp3" multiple hidden><input id="folderInput" type="file" webkitdirectory multiple hidden><input id="sessionInput" type="file" accept=".json,.ixi,.scd,.txt,.ils,.scr" hidden>
+<script src="js/assets.js"></script><script src="js/parser.js"></script><script src="js/spectral.js"></script><script src="js/audio.js"></script><script src="js/engine.js"></script><script src="js/ui.js"></script></body></html>

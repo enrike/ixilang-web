@@ -1,0 +1,7 @@
+dist/
+__pycache__/
+*.pyc
+.venv/
+.playwright/
+test-results/
+.DS_Store
