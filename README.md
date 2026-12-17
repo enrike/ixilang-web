@@ -66,6 +66,21 @@ python3 tests/functional_test.py
 
 Set `CHROMIUM_PATH` to use an installed Chromium executable. Tests cover factory samples, score syntax, agents, transformations, FFT modes, recording, project export/import, replay and offline operation.
 
+## Building on GitHub
+
+The **Actions** tab runs the Chromium tests and builds the standalone HTML on code pushes, pull requests and manual runs. The HTML, README and GPL license are available in the `ixi-lang-web` artifact of each successful run. Documentation-only changes do not trigger builds.
+
+To publish a release, tag a tested commit:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow creates the release and attaches the single HTML file after the tests pass.
+
+To host the development build on GitHub Pages, first select **Settings → Pages → Source → GitHub Actions**, then run the **Build and test** workflow manually with `deploy_pages` selected. This is separate from the official ixi audio website.
+
 ## Code structure
 
 | File | Contents |
